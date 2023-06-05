@@ -51,4 +51,20 @@ docker image prune -a
 docker build -t goals-node .
 ```
 
+# Dockerize the front end application
+
+```
+FROM node
+
+WORKDIR /app
+
+COPY package.json .
+
+RUN npm install
+
+COPY . .
+
+CMD [ "npm", "start" ]
+```
+
 
