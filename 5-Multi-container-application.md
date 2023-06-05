@@ -67,4 +67,42 @@ COPY . .
 CMD [ "npm", "start" ]
 ```
 
+```
+docker run --name goals-frontend --rm -d -p 3000:3000 goals
+```
 
+### list available networks
+
+```
+docker network ls
+```
+
+### create goals network
+
+```
+docker network create goals-net
+```
+
+### create mongodb container
+
+```
+docker run --name mongodb --rm -d --network goals-net mongo
+```
+
+### create backend container
+
+```
+docker run --name goals-backend --rm -d --network goals-net goals-node
+```
+
+### create frontend container
+
+```
+docker run --name goals-backend --rm -d --network goals-net goals-node
+```
+
+### access environmental variable inside the container
+
+```
+process.env.MONGODB_USERNAME
+```
