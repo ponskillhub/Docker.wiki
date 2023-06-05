@@ -20,3 +20,9 @@ services:
 volumes:
   data:
 ```
+
+### remove all docker images
+
+```
+docker image prune -a
+```
