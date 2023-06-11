@@ -14,3 +14,7 @@ Security groups are stateful firewalls.
 
 ![](https://github.com/ponskillhub/Docker/blob/main/img/securitygroups2.png)
 
+```
+create a .ppk file for EC2 - testppk
+```
+
