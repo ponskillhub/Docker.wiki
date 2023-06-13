@@ -9,3 +9,7 @@
 ## worker node
 
 ![worker node](https://github.com/ponskillhub/Docker/blob/main/img/workernode.png)
+
+## Master node
+
+![Master node](https://github.com/ponskillhub/Docker/blob/main/img/masternode.png)
