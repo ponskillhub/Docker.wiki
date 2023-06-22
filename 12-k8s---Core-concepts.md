@@ -57,4 +57,16 @@ press cntl + c 2 times to close the dashboard
 
 # k8s objects
 
+## pod
+``` 
+pod runs one or more containers
+```
+
+## deployment
+
+```
+control multiple pods
+```
+
+## service
 
