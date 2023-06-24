@@ -87,3 +87,10 @@ first-app   1/1     1            1           92s
 
 ## service
 
+```
+exposes pods to the cluster or externally.
+pods have an internal ip by default - it changes when the pod is replaced.
+service group pods with shared ip
+service can allow external access to pods.
+```
+
