@@ -68,5 +68,22 @@ pod runs one or more containers
 control multiple pods
 ```
 
+```
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker>kubectl create deployment first-app --image=ponjagannath/kub-first-app
+deployment.apps/first-app created
+
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker>kubectl get deployments
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE     
+first-app   0/1     1            0           12s     
+
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker>kubectl get pods
+NAME                        READY   STATUS    RESTARTS   AGE
+first-app-d68569d7c-cwcmv   1/1     Running   0          23s
+
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker>kubectl get deployments
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+first-app   1/1     1            1           92s
+```
+
 ## service
 
