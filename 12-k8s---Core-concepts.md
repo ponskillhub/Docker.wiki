@@ -88,9 +88,77 @@ first-app   1/1     1            1           92s
 ## service
 
 ```
-exposes pods to the cluster or externally.
-pods have an internal ip by default - it changes when the pod is replaced.
+exposes pods to other pods in the cluster or externally.
+pods have an internal ip by default 
+   - internal ip address cant be accessed from outside
+   - it changes when the pod is replaced.
 service group pods with shared ip
 service can allow external access to pods.
+
+--type=ClusterIP is the default; pods can be reached from inside the cluster
+--type=NodePort ; pods can be reached using the ip address of the node. this ip can be accessed from outside
+--type=LoadBalancer ; 
 ```
 
+```
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker>kubectl get services                                 
+NAME         TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE  
+kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   3d18h
+```
+
+```
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker>kubectl expose deployment first-app --type=LoadBalancer --port=8080
+service/first-app exposed
+```
+
+```
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker>kubectl get services
+NAME         TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE  
+first-app    LoadBalancer   10.106.129.232   <pending>     8080:31060/TCP   45s  
+kubernetes   ClusterIP      10.96.0.1        <none>        443/TCP          3d18h
+```
+
+```
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker>minikube service first-app
+|-----------|-----------|-------------|---------------------------|
+| NAMESPACE |   NAME    | TARGET PORT |            URL            |
+|-----------|-----------|-------------|---------------------------|
+| default   | first-app |        8080 | http://192.168.49.2:31060 |
+|-----------|-----------|-------------|---------------------------|
+🏃  Starting tunnel for service first-app.
+|-----------|-----------|-------------|------------------------|
+| NAMESPACE |   NAME    | TARGET PORT |          URL           |
+|-----------|-----------|-------------|------------------------|
+| default   | first-app |             | http://127.0.0.1:53152 |
+|-----------|-----------|-------------|------------------------|
+🎉  Opening service default/first-app in default browser...
+❗  Because you are using a Docker driver on windows, the terminal needs to be open to run it.
+```
+### restarting container
+
+```
+deployment will restart a pod, if the container crashes)
+```
+
+### scaling
+
+```
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker>kubectl scale deployment/first-app --replicas=3
+deployment.apps/first-app scaled
+
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker>kubectl  get deployments        
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE     
+first-app   3/3     3            3           11h  
+```
+
+### scale down
+
+```
+kubectl scale deployment/first-app --replicas=1
+```
+
+### updating deployment
+
+```
+kubectl set image deployment/first-app kub-first-app=ponjagannath/kub-first-app
+```
