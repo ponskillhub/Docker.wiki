@@ -312,3 +312,8 @@ spec:
         - name: second-node
           image: ponjagannath/kub-first-app:2
 ```
+
+# livenessProbe
+
+```
+```
