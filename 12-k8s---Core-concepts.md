@@ -220,3 +220,95 @@ spec:
 ```
 kubectl apply -f=deployment.yaml
 ```
+
+# selectors and labels
+
+# service yaml file
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector:
+    app: second-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  type: LoadBalancer
+
+```
+
+```
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker\12 k8s core concepts\kub-action-01-starting-setup>kubectl apply -f service.yaml
+service/backend created
+```
+
+```
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker\12 k8s core concepts\kub-action-01-starting-setup>kubectl get services
+NAME         TYPE           CLUSTER-IP    EXTERNAL-IP   PORT(S)        AGE
+backend      LoadBalancer   10.96.2.193   <pending>     80:31303/TCP   69s
+kubernetes   ClusterIP      10.96.0.1     <none>        443/TCP        4d7h
+```
+
+```
+C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker\12 k8s core concepts\kub-action-01-starting-setup>minikube service backend
+|-----------|---------|-------------|---------------------------|
+| NAMESPACE |  NAME   | TARGET PORT |            URL            |
+|-----------|---------|-------------|---------------------------|
+| default   | backend |          80 | http://192.168.49.2:31303 |
+|-----------|---------|-------------|---------------------------|
+🏃  Starting tunnel for service backend.
+|-----------|---------|-------------|------------------------|
+| NAMESPACE |  NAME   | TARGET PORT |          URL           |
+|-----------|---------|-------------|------------------------|
+| default   | backend |             | http://127.0.0.1:53321 |
+|-----------|---------|-------------|------------------------|
+```
+
+# updating and deleting resources
+
+```
+make changes in the configuration file and reapply it - this will update the deployment
+```
+
+```
+kubectl delete -f=deployment.yaml, service.yaml
+```
+
+# single file for service and deployment
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector:
+    app: second-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  type: LoadBalancer
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: second-app-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: second-app
+  template:
+    metadata:
+      labels:
+        app: second-app
+    spec:
+      containers:
+        - name: second-node
+          image: ponjagannath/kub-first-app:2
+```
