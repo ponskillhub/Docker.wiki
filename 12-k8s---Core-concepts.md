@@ -162,3 +162,61 @@ kubectl scale deployment/first-app --replicas=1
 ```
 kubectl set image deployment/first-app kub-first-app=ponjagannath/kub-first-app
 ```
+
+```
+PS C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker> kubectl rollout status deployment/first-app
+Waiting for deployment "first-app" rollout to finish: 1 out of 3 new replicas have been updated...
+```
+
+```
+PS C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker> kubectl rollout history deployment/first-app
+deployment.apps/first-app 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+```
+
+```
+kubectl rollout undo deployment/first-app --to-revision=1
+```
+
+# Delete service
+
+```
+PS C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker> kubectl delete service first-app
+service "first-app" deleted
+```
+
+# Delete deployment
+
+```
+PS C:\Users\Ponjagannath.T\Documents\ponskillhub\Docker> kubectl delete deployment first-app
+deployment.apps "first-app" deleted
+```
+
+# imperative vs declarative
+
+# configuration file
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: second-app-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: second-app
+  template:
+    metadata:
+      labels:
+        app: second-app
+    spec:
+      containers:
+        - name: second-node
+          image: ponjagannath/kub-first-app:2
+```
+```
+kubectl apply -f=deployment.yaml
+```
